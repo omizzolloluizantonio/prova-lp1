@@ -159,6 +159,7 @@ def consultar_estatisticas():
     print("Altura:", menor_altura, "cm")
     print("Posição:", altura_menor)
 
+
 # MENU PRINCIPAL
 while True:
 
