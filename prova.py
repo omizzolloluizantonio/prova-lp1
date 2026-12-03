@@ -1,3 +1,51 @@
+def cadastrar_atleta():
+
+    # Recebe e valida a altura
+    while True:
+        try:
+            altura = int(input("Digite a altura do atleta (140cm à 230cm): "))
+
+            if altura < 140:
+                print("O atleta deve possuir entre 140cm e 230cm.")
+            elif altura > 230:
+                print("O atleta deve possuir entre 140cm e 230cm.")
+            else:
+                break
+
+        except ValueError:
+            print("Erro: digite apenas números para a altura.")
+
+    # Escolha da posicao
+    print("\nPosição do atleta:")
+    print("1. Levantador")
+    print("2. Ponteiro")
+    print("3. Central")
+    print("4. Líbero")
+
+    escolha = input("Escolha: ")
+
+    if escolha == "1":
+        posicao = "Levantador"
+
+    elif escolha == "2":
+        posicao = "Ponteiro"
+
+    elif escolha == "3":
+        posicao = "Central"
+
+    elif escolha == "4":
+        posicao = "Líbero"
+
+    else:
+        print("Posição inválida.")
+        return
+
+    # Salva sem apagar os registros anteriores
+    with open("atletas.txt", "a", encoding="utf-8") as arquivo:
+        arquivo.write(f"{altura};{posicao}\n")
+
+    print("\nAtleta cadastrado com sucesso!")
+
 
 
 
